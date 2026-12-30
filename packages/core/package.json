@@ -5,12 +5,13 @@
   "type": "module",
   "license": "MIT",
   "files": [
+    "bin/hunt-any.js",
     "dist",
     "LICENSE",
     "README.md"
   ],
   "bin": {
-    "hunt-any": "dist/cli/index.js"
+    "hunt-any": "bin/hunt-any.js"
   },
   "exports": {
     ".": {

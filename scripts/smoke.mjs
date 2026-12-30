@@ -40,11 +40,13 @@ function npm(...args) {
 function pack(folder) {
   const [archive] = JSON.parse(npm('pack', '--json', join(root, 'packages', folder)))
   const files = archive.files.map(file => file.path)
-  for (const path of ['package.json', 'dist/index.js', 'dist/index.d.ts', 'README.md', 'LICENSE']) {
+  const expected = ['package.json', 'dist/index.js', 'dist/index.d.ts', 'README.md', 'LICENSE']
+  if (folder === 'core') expected.push('bin/hunt-any.js', 'dist/cli/index.js')
+  for (const path of expected) {
     assert.ok(files.includes(path), `${archive.name} is missing ${path}`)
   }
   assert.deepEqual(
-    files.filter(path => !/^(dist\/|package\.json$|README\.md$|LICENSE$)/.test(path)),
+    files.filter(path => !path.startsWith('dist/') && !expected.includes(path)),
     [],
   )
   return `./${archive.filename}`
@@ -72,13 +74,15 @@ function sdk(value) {
 }
 
 try {
+  const expected = 'hunt-any ' + require('../packages/core/package.json').version
+  assert.equal(run(join(root, 'node_modules/.bin/hunt-any'), ['--version']).trim(), expected)
   write('package.json', { private: true, type: 'module' })
   const core = pack('core')
   const plugin = pack('eslint-plugin')
   npm('install', '--save-exact', core, pinned('typescript'))
   assert.ok(!existsSync(join(cwd, 'node_modules/eslint')), 'Core should install without ESLint')
   assert.match(cli('--help'), /scan/)
-  assert.equal(cli('--version').trim(), 'hunt-any ' + require('../packages/core/package.json').version)
+  assert.equal(cli('--version').trim(), expected)
 
   // Compile and execute a TypeScript consumer against the published entry point.
   write(

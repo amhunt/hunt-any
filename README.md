@@ -32,7 +32,7 @@ npm ci
 npm run demo
 ```
 
-The CLI and core package are called `hunt-any`. To scan a neighboring project after the build, run `node packages/core/dist/cli/index.js scan -p ../app`. See [installation](#use-the-packages) for local npm packages.
+The CLI and core package are called `hunt-any`. To scan a neighboring project after the build, run `npx hunt-any scan -p ../app`. See [installation](#use-the-packages) for local npm packages.
 
 The [example](fixtures/sdk/app.ts) imports a declaration from a simulated SDK. The two parameters have the same type. Each read of `name` is clear, but every reference to the enclosing customer carries the nested `any`.
 
@@ -92,9 +92,9 @@ To reproduce the first row, install the dependencies at the linked commit with `
 After building, run the CLI against a TypeScript configuration. Install the target project's dependencies first so the compiler can resolve its imports.
 
 ```sh
-node packages/core/dist/cli/index.js scan -p ../app/tsconfig.json --json base.json
+npx hunt-any scan -p ../app --json base.json
 # Run the next command after changing the project or a dependency.
-node packages/core/dist/cli/index.js check -p ../app/tsconfig.json --baseline base.json
+npx hunt-any check -p ../app --baseline base.json
 ```
 
 `scan` shows the largest sources, affected counts and an example path. The JSON includes each individual location. `check` with a baseline and no policy rejects a drop in either percentage. Set a separate minimum or regression rule for each metric in `hunt-any.config.json`.
