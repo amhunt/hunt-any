@@ -1,0 +1,49 @@
+{
+  "name": "eslint-plugin-hunt-any",
+  "version": "0.3.0-beta.0",
+  "description": "Report each TypeScript reference that exposes a nested any.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "hunt-any": "0.3.0-beta.0",
+    "@typescript-eslint/utils": "^8.74.0"
+  },
+  "peerDependencies": {
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^9.39.0 || ^10.0.0",
+    "typescript": ">=5.9.0 <6.1.0"
+  },
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "typescript"
+  ],
+  "author": "Andrew Hunt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amhunt/hunt-any.git",
+    "directory": "packages/eslint-plugin"
+  },
+  "homepage": "https://github.com/amhunt/hunt-any#readme",
+  "bugs": {
+    "url": "https://github.com/amhunt/hunt-any/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

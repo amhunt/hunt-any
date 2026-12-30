@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.tgz
+.DS_Store
+coverage/
+*.local.json
+.env
+.env.*
+.npmrc

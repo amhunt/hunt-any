@@ -1,0 +1,47 @@
+{
+  "name": "hunt-any",
+  "version": "0.3.0-beta.0",
+  "description": "Find TypeScript references with hidden any types, explain their origins, and check coverage in CI.",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "bin": {
+    "hunt-any": "dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "peerDependencies": {
+    "typescript": ">=5.9.0 <6.1.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "keywords": [
+    "typescript",
+    "any",
+    "type-coverage",
+    "static-analysis"
+  ],
+  "author": "Andrew Hunt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amhunt/hunt-any.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/amhunt/hunt-any#readme",
+  "bugs": {
+    "url": "https://github.com/amhunt/hunt-any/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

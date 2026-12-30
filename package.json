@@ -1,0 +1,24 @@
+{
+  "name": "hunt-any-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "tsc -p packages/core && tsc -p packages/eslint-plugin",
+    "test": "node --test --test-concurrency=3 packages/*/test/*.test.mjs",
+    "verify": "npm run build && npm test && npm run smoke",
+    "release:check": "npm run verify && npm run pack:local && node scripts/release.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "benchmark": "node benchmarks/references.mjs",
+    "demo": "npm run build && node packages/core/dist/cli/index.js scan -p fixtures/sdk/tsconfig.json",
+    "pack:local": "npm run build && node -e \"require('node:fs').mkdirSync('dist',{recursive:true})\" && npm pack --workspaces --pack-destination dist"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.2",
+    "@typescript-eslint/parser": "8.79.0",
+    "eslint": "10.15.0",
+    "typescript": "6.0.3"
+  }
+}
