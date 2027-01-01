@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.3.0-beta.0 (unreleased)
+## 0.3.0-beta.0 (2027-01-01)
+
+First public beta on npm. Install [`hunt-any@beta`](https://www.npmjs.com/package/hunt-any/v/0.3.0-beta.0) for the CLI and TypeScript API or [`eslint-plugin-hunt-any@beta`](https://www.npmjs.com/package/eslint-plugin-hunt-any/v/0.3.0-beta.0) for typed ESLint diagnostics.
 
 - Keep AnyHunt as the project name. Use `hunt-any` for the CLI and core package, `eslint-plugin-hunt-any` for the plugin and `hunt-any/no-unsafe-reference` for the rule. Rename any local prototype configuration to `hunt-any.config.json`.
 - Recognize the same source after a discriminated union is reordered. Track distinct unsafe variants independently.

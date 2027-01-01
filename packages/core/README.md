@@ -17,13 +17,13 @@ The read of `name` is clear. The reference to `customer` on that same line expos
 
 ## Install
 
-Use Node.js 20.19 or later and TypeScript 5.9 or 6.0. To try the planned `0.3.0-beta.0` before publication, run `npm ci` and `npm run pack:local` in the [repository](https://github.com/amhunt/hunt-any). Install the resulting archive in your TypeScript project.
+Use Node.js 20.19 or later and TypeScript 5.9 or 6.0. This package provides the CLI and TypeScript API without requiring ESLint.
 
 ```sh
-npm install -D /path/to/hunt-any/dist/hunt-any-0.3.0-beta.0.tgz
+npm install -D hunt-any@beta
 ```
 
-After the beta is published, install it with `npm install -D hunt-any@beta`.
+For a local build, run `npm ci` and `npm run pack:local` in the [repository](https://github.com/amhunt/hunt-any). Install the resulting `dist/hunt-any-*.tgz` archive in your project.
 
 ## Scan a project
 

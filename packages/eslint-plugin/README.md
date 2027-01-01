@@ -14,15 +14,13 @@ Suppose the SDK declares `name: string` and `metadata: Record<string, any>`. The
 
 ## Set up typed linting
 
-The plugin supports TypeScript 5.9 or 6.0 and ESLint 9.39 or 10. We recommend Node.js 22.13+ or 24. To try the planned `0.3.0-beta.0` before publication, run `npm ci` and `npm run pack:local` in the [AnyHunt repository](https://github.com/amhunt/hunt-any). Install both archives in your TypeScript project.
+The plugin supports TypeScript 5.9 or 6.0 and ESLint 9.39 or 10. We recommend Node.js 22.13+ or 24.
 
 ```sh
-npm install -D /path/to/hunt-any/dist/hunt-any-0.3.0-beta.0.tgz \
-  /path/to/hunt-any/dist/eslint-plugin-hunt-any-0.3.0-beta.0.tgz \
-  '@typescript-eslint/parser@^8.74'
+npm install -D eslint-plugin-hunt-any@beta '@typescript-eslint/parser@^8.74'
 ```
 
-After the beta is published, install the plugin and CLI with `npm install -D eslint-plugin-hunt-any@beta hunt-any@beta '@typescript-eslint/parser@^8.74'`.
+The plugin pins the exact version of the `hunt-any` analyzer it uses. Run `npm install -D hunt-any@beta` separately only if your project also runs the CLI or imports the TypeScript API.
 
 Add the recommended flat config to `eslint.config.mjs`.
 
@@ -80,3 +78,7 @@ export default [
 ```
 
 An incomplete analysis produces a separate diagnostic. The rule has no autofix. Restart the ESLint server after changing shared settings or if [dependency changes leave stale diagnostics](https://typescript-eslint.io/troubleshooting/typed-linting/#editor-eslint-reports-become-out-of-date-after-file-changes). Use a fresh [CLI scan](https://github.com/amhunt/hunt-any/blob/main/docs/cli.md) for project coverage and `hunt-any check` for CI.
+
+## Try a local build
+
+Run `npm ci` and `npm run pack:local` in the [AnyHunt repository](https://github.com/amhunt/hunt-any). In your ESLint project, install both resulting tarballs from `dist/` together with `@typescript-eslint/parser@^8.74`.

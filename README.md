@@ -21,9 +21,20 @@ customer → metadata → [string] → any
 
 The CLI, TypeScript API and ESLint rule share a single analyzer. Fixing one field can clear findings across many files.
 
-## Try it locally
+## Try the beta
 
-Use Node.js 22.13+ or 24 and npm. The analyzer targets TypeScript 5.9 and 6.0.
+Install [`hunt-any` from npm](https://www.npmjs.com/package/hunt-any) in a TypeScript 5.9 or 6.0 project with a `tsconfig.json`. Use `@beta` to follow beta releases.
+
+```sh
+npm install -D hunt-any@beta
+npx hunt-any scan
+```
+
+`hunt-any` provides the CLI and TypeScript API without requiring ESLint. If you only want editor diagnostics, install [the ESLint plugin](#use-the-packages) on its own. It depends on the matching version of the analyzer.
+
+## Run the demo from source
+
+Use Node.js 22.13+ or 24 and npm.
 
 ```sh
 git clone https://github.com/amhunt/hunt-any.git
@@ -31,8 +42,6 @@ cd hunt-any
 npm ci
 npm run demo
 ```
-
-The CLI and core package are called `hunt-any`. To scan a neighboring project after the build, run `npx hunt-any scan -p ../app`. See [installation](#use-the-packages) for local npm packages.
 
 The [example](fixtures/sdk/app.ts) imports a declaration from a simulated SDK. The two parameters have the same type. Each read of `name` is clear, but every reference to the enclosing customer carries the nested `any`.
 
@@ -85,11 +94,11 @@ const isUnknownArray = (value: unknown): value is unknown[] => Array.isArray(val
 
 The edited copy passed type checking. The remaining finding was in [a separate array check in layout.ts](https://github.com/amhunt/svg-to-3d/blob/caf6aed91da1d5e27bafaf64fd9706a3ee6ed7a0/src/stainedGlass/layout.ts#L275-L280). These findings show where TypeScript loses information. The validator already checks its inputs at runtime.
 
-To reproduce the first row, install the dependencies at the linked commit with `npm ci`, add the local core tarball with `npm install --no-save /path/to/hunt-any-0.3.0-beta.0.tgz`, and run `npx hunt-any scan -p tsconfig.build.json`. Both runs used TypeScript 5.9.3 in focused mode with tests excluded. The 68 references without a resolved symbol count toward reference coverage only.
+To reproduce the first row, install the dependencies at the linked commit with `npm ci`, add the same analyzer version with `npm install --no-save hunt-any@0.3.0-beta.0`, and run `npx hunt-any scan -p tsconfig.build.json`. Both runs used TypeScript 5.9.3 in focused mode with tests excluded. The 68 references without a resolved symbol count toward reference coverage only.
 
 ## Scan another project
 
-After building, run the CLI against a TypeScript configuration. Install the target project's dependencies first so the compiler can resolve its imports.
+Use `-p` to select a TypeScript configuration file or directory. Install the target project's dependencies first so the compiler can resolve its imports.
 
 ```sh
 npx hunt-any scan -p ../app --json base.json
@@ -135,14 +144,9 @@ npx hunt-any scan --mode exhaustive --include-tests --json audit.json
 
 ## Use the packages
 
-Run `npm run pack:local` to create both tarballs under `dist/`. Install the local files in a consumer project. The plugin is optional. Its flat config requires ESLint 9.39 or 10 and the TypeScript ESLint parser.
-
-```sh
-npm install -D /path/to/dist/hunt-any-0.3.0-beta.0.tgz
-npm install -D /path/to/dist/eslint-plugin-hunt-any-0.3.0-beta.0.tgz @typescript-eslint/parser@^8.74
-```
-
 **CLI and [TypeScript API](docs/api.md)**
+
+Install `hunt-any@beta` directly if you run project scans in CI or import the API.
 
 ```ts
 import { analyzeProject, createAnalyzer } from 'hunt-any'
@@ -155,6 +159,12 @@ const result = session.inspectReference({ file: 'src/profile.ts', offset: 150 })
 ```
 
 **[ESLint flat config](packages/eslint-plugin/README.md)**
+
+For an ESLint 9.39 or 10 project, install [the plugin](https://www.npmjs.com/package/eslint-plugin-hunt-any) and parser. The plugin pins its dependency on `hunt-any` to the exact version it was tested with.
+
+```sh
+npm install -D eslint-plugin-hunt-any@beta '@typescript-eslint/parser@^8.74'
+```
 
 ```js
 import huntAny from 'eslint-plugin-hunt-any'
@@ -173,6 +183,8 @@ The `hunt-any/no-unsafe-reference` rule reports **each affected reference** in t
 - A clean score only describes the inspected reference set. It does not establish runtime safety. Read [analysis boundaries](docs/api.md#analysis-boundaries) before choosing a threshold.
 
 ## Development
+
+To test a local build in another project, run `npm ci` and `npm run pack:local` in this repository. Install the core tarball from `dist/` for the CLI and API, or install both tarballs together to test the plugin.
 
 `npm run verify` builds both packages, runs tests, installs the tarballs in a temporary project and checks an SDK upgrade and revert. `npm run benchmark` measures repeated scans and reference lookups. See the [benchmark guide](docs/benchmark.md), [contributor guide](CONTRIBUTING.md), [release guide](docs/releasing.md) and [changelog](CHANGELOG.md).
 
